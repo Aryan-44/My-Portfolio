@@ -4,14 +4,6 @@ import './Certifications.css';
 
 const recognitions = [
   {
-    id: 'rescuegrid-publication',
-    type: 'Research',
-    title: 'RescueGrid: A Real-Time Bio-Logistics and Emergency Donor Matching System',
-    organization: 'AIJFR Journal · 2026',
-    detail:
-      'Co-authored research on predictive analytics, emergency response, and healthcare logistics.',
-  },
-  {
     id: 'oci-generative-ai',
     type: 'Certification',
     title: 'Oracle Cloud Infrastructure 2025 Certified Generative AI Professional',
@@ -42,7 +34,14 @@ const recognitions = [
     title: 'Amaravati Quantum Valley Hackathon',
     organization: 'Selected participant · 2026',
   },
-
+  {
+    id: 'rescuegrid-publication',
+    type: 'Research',
+    title: 'RescueGrid: A Real-Time Bio-Logistics and Emergency Donor Matching System',
+    organization: 'AIJFR Journal · 2026',
+    detail:
+      'Co-authored research on predictive analytics, emergency response, and healthcare logistics.',
+  },
 ];
 
 function Certifications() {

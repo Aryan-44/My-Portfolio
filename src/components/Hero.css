@@ -45,6 +45,7 @@
 }
 
 .hero-eyebrow,
+.hero-artwork__caption,
 .hero-socials__label,
 .hero-scroll-cue {
   font-family: var(--font-code);
@@ -204,6 +205,14 @@
   fill: rgba(129, 140, 248, 0.8);
 }
 
+.hero-artwork__caption {
+  position: absolute;
+  right: 3%;
+  bottom: 7%;
+  color: var(--text-muted);
+  font-size: 0.625rem;
+}
+
 .hero-scroll-cue {
   position: absolute;
   right: max(24px, calc((100vw - 1240px) / 2));
@@ -285,4 +294,8 @@
     padding-inline: 0.875rem;
   }
 
+  .hero-artwork__caption {
+    right: 0;
+    bottom: 4%;
+  }
 }

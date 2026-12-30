@@ -54,9 +54,7 @@ function About() {
             <p className="about-description">
               I’m focused on AI/ML and Generative AI engineering, especially
               applications that combine language models, machine learning, and
-              reliable software interfaces. I also co-authored research on real-time
-              bio-logistics and emergency donor matching. See my{' '}
-              <a className="about-research-link" href="#certifications">research and recognition</a>.
+              reliable software interfaces.
             </p>
 
             <div className="about-education">

@@ -1,4 +1,5 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
+import Preloader from './components/Preloader'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -10,11 +11,22 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 
 function App() {
-  // The content is rendered by React, so the browser may attempt its initial
-  // fragment jump before the target exists. Honour direct links after mount.
+  const [appState, setAppState] = useState('intro')
+
   useEffect(() => {
-    if (!window.location.hash) return undefined
+    if (appState !== 'portfolio') {
+      const previousOverflow = document.body.style.overflow
+      document.body.style.overflow = 'hidden'
+      return () => { document.body.style.overflow = previousOverflow }
+    }
+
+    // Honour direct links once the visitor has chosen to enter.
     const frame = requestAnimationFrame(() => {
+      document.getElementById('main-content')?.focus({ preventScroll: true })
+      if (!window.location.hash) {
+        window.scrollTo({ top: 0, behavior: 'instant' })
+        return
+      }
       try {
         const id = decodeURIComponent(window.location.hash.slice(1))
         document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' })
@@ -23,22 +35,32 @@ function App() {
       }
     })
     return () => cancelAnimationFrame(frame)
-  }, [])
+  }, [appState])
 
   return (
     <>
-      <a className="skip-link" href="#main-content">Skip to content</a>
-      <Navbar />
-      <main id="main-content" tabIndex={-1}>
-        <Hero />
-        <Projects />
-        <About />
-        <Experience />
-        <Skills />
-        <Certifications />
-        <Contact />
-      </main>
-      <Footer />
+      {appState !== 'portfolio' && (
+        <Preloader
+          onEnter={() => setAppState('entering')}
+          onExitComplete={() => setAppState('portfolio')}
+        />
+      )}
+      {appState !== 'intro' && (
+        <div inert={appState === 'entering'}>
+          <a className="skip-link" href="#main-content">Skip to content</a>
+          <Navbar />
+          <main id="main-content" tabIndex={-1}>
+            <Hero />
+            <About />
+            <Experience />
+            <Skills />
+            <Projects />
+            <Certifications />
+            <Contact />
+          </main>
+          <Footer />
+        </div>
+      )}
     </>
   )
 }
