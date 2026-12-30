@@ -59,11 +59,11 @@ function createParticles(count) {
   return positions;
 }
 
-function NeuralNetwork({ compact, reducedMotion }) {
+function NeuralNetwork({ paused }) {
   const networkRef = useRef(null);
   const animationTime = useRef(0);
-  const nodeCount = compact ? 18 : 32;
-  const particleCount = compact ? 16 : 34;
+  const nodeCount = 32;
+  const particleCount = 34;
   const nodes = useMemo(() => createNodes(nodeCount), [nodeCount]);
   const edges = useMemo(() => createEdges(nodes), [nodes]);
   const particles = useMemo(
@@ -72,7 +72,7 @@ function NeuralNetwork({ compact, reducedMotion }) {
   );
 
   useFrame(({ pointer }, delta) => {
-    if (!networkRef.current || reducedMotion) return;
+    if (!networkRef.current || paused) return;
 
     animationTime.current += delta;
     const time = animationTime.current;
@@ -181,17 +181,17 @@ function NeuralNetwork({ compact, reducedMotion }) {
   );
 }
 
-function HeroScene({ compact, reducedMotion, fallback }) {
+function HeroScene({ paused, fallback }) {
   return (
     <Canvas
       className="hero-canvas"
       camera={{ position: [0, 0, 4.2], fov: 40 }}
-      dpr={compact ? [1, 1.2] : [1, 1.5]}
-      frameloop={reducedMotion ? 'demand' : 'always'}
+      dpr={[1, 1.5]}
+      frameloop={paused ? 'demand' : 'always'}
       gl={{ alpha: true, antialias: false, powerPreference: 'low-power' }}
       fallback={fallback}
     >
-      <NeuralNetwork compact={compact} reducedMotion={reducedMotion} />
+      <NeuralNetwork paused={paused} />
     </Canvas>
   );
 }

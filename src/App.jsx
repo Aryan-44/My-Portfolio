@@ -1,6 +1,4 @@
-import { useEffect, useState } from 'react'
-import Preloader from './components/Preloader'
-
+import { useEffect } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import About from './components/About'
@@ -12,36 +10,35 @@ import Contact from './components/Contact'
 import Footer from './components/Footer'
 
 function App() {
-  const [appState, setAppState] = useState('preloading'); // 'preloading', 'intro', 'portfolio'
-
+  // The content is rendered by React, so the browser may attempt its initial
+  // fragment jump before the target exists. Honour direct links after mount.
   useEffect(() => {
-    // Set initial theme to dark
-    document.documentElement.setAttribute('data-theme', 'dark');
-  }, []);
-
-  const handleEnterExperience = () => {
-    setAppState('portfolio');
-  };
+    if (!window.location.hash) return undefined
+    const frame = requestAnimationFrame(() => {
+      try {
+        const id = decodeURIComponent(window.location.hash.slice(1))
+        document.getElementById(id)?.scrollIntoView({ behavior: 'instant', block: 'start' })
+      } catch {
+        // Malformed URL fragments should not interrupt rendering.
+      }
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [])
 
   return (
     <>
-      {appState === 'preloading' && (
-        <Preloader onEnter={handleEnterExperience} />
-      )}
-
-
-
-      <div style={{ display: appState === 'portfolio' ? 'block' : 'none' }}>
-        <Navbar />
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <Navbar />
+      <main id="main-content" tabIndex={-1}>
         <Hero />
+        <Projects />
         <About />
         <Experience />
         <Skills />
-        <Projects />
         <Certifications />
         <Contact />
-        <Footer />
-      </div>
+      </main>
+      <Footer />
     </>
   )
 }

@@ -1,5 +1,7 @@
-import { lazy, Suspense, useEffect, useState } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { lazy, Suspense, useEffect, useRef, useState } from 'react';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
+import ArtworkBoundary from './three/ArtworkBoundary';
+import { supportsWebGL2 } from '../utils/webgl';
 import Button from './common/Button';
 import './Hero.css';
 
@@ -86,12 +88,40 @@ function NetworkIllustration() {
   );
 }
 
+function WebGLArtwork({ paused }) {
+  const [canUseWebGL] = useState(supportsWebGL2);
+  const [contextLost, setContextLost] = useState(false);
+  const artworkRef = useRef(null);
+
+  useEffect(() => {
+    const element = artworkRef.current;
+    const handleContextLoss = () => setContextLost(true);
+    element?.addEventListener('webglcontextlost', handleContextLoss, true);
+    return () => element?.removeEventListener('webglcontextlost', handleContextLoss, true);
+  }, []);
+
+  return (
+    <div className="hero-artwork__scene" ref={artworkRef}>
+      {canUseWebGL && !contextLost ? (
+        <ArtworkBoundary fallback={<NetworkIllustration />}>
+          <Suspense fallback={<NetworkIllustration />}>
+            <HeroScene paused={paused} fallback={<NetworkIllustration />} />
+          </Suspense>
+        </ArtworkBoundary>
+      ) : (
+        <NetworkIllustration />
+      )}
+    </div>
+  );
+}
+
 function HeroArtwork() {
   const shouldReduceMotion = useReducedMotion();
   const [isCompact, setIsCompact] = useState(
     () => window.matchMedia('(max-width: 720px)').matches,
   );
-  const canUseWebGL = Boolean(window.WebGLRenderingContext);
+  const artworkRef = useRef(null);
+  const isInView = useInView(artworkRef);
 
   useEffect(() => {
     const mediaQuery = window.matchMedia('(max-width: 720px)');
@@ -102,19 +132,12 @@ function HeroArtwork() {
   }, []);
 
   return (
-    <div className="hero-artwork" aria-hidden="true">
-      {canUseWebGL ? (
-        <Suspense fallback={<NetworkIllustration />}>
-          <HeroScene
-            compact={isCompact}
-            reducedMotion={Boolean(shouldReduceMotion)}
-            fallback={<NetworkIllustration />}
-          />
-        </Suspense>
-      ) : (
+    <div className="hero-artwork" aria-hidden="true" ref={artworkRef}>
+      {isCompact || shouldReduceMotion ? (
         <NetworkIllustration />
+      ) : (
+        <WebGLArtwork paused={!isInView} />
       )}
-      <div className="hero-artwork__caption">NEURAL SYSTEMS / 01</div>
     </div>
   );
 }
@@ -142,17 +165,17 @@ function Hero() {
               id="hero-title"
               {...reveal(0.08)}
             >
-              Building intelligent systems.
-              <span>Turning ideas into AI-powered products.</span>
+              Building practical software with AI.
+              <span>From data to useful products.</span>
             </motion.h1>
             <motion.p className="hero-role" {...reveal(0.16)}>
               AI/ML Engineer <span aria-hidden="true">·</span> Generative AI
               Developer
             </motion.p>
             <motion.p className="hero-description" {...reveal(0.24)}>
-              I build practical applications with machine learning, large
-              language models, and retrieval workflows—connecting AI
-              capabilities to thoughtful software experiences.
+              I work with Python, machine learning, and language models to build
+              document assistants, predictive analytics, and automated
+              workflows that people can actually use.
             </motion.p>
 
             <motion.div className="hero-actions" {...reveal(0.32)}>
@@ -184,7 +207,7 @@ function Hero() {
           </motion.div>
         </div>
       </div>
-      <a className="hero-scroll-cue" href="#about">
+      <a className="hero-scroll-cue" href="#projects">
         <span>Scroll to explore</span>
         <span className="hero-scroll-cue__line" aria-hidden="true" />
       </a>
