@@ -5,10 +5,10 @@ import ScrollProgress from './common/ScrollProgress';
 import './Navbar.css';
 
 const navigationLinks = [
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Expertise' },
   { id: 'projects', label: 'Projects' },
+  { id: 'about', label: 'About' },
   { id: 'experience', label: 'Experience' },
+  { id: 'skills', label: 'Expertise' },
   { id: 'contact', label: 'Contact' },
 ];
 
@@ -66,7 +66,7 @@ function Navbar() {
   }, []);
 
   useEffect(() => {
-    const sections = navigationLinks
+    const sections = [{ id: 'hero' }, ...navigationLinks]
       .map(({ id }) => document.getElementById(id))
       .filter(Boolean);
 
@@ -76,13 +76,24 @@ function Navbar() {
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
 
-        if (currentSection) setActiveSection(currentSection.target.id);
+        if (currentSection) {
+          setActiveSection(currentSection.target.id === 'hero' ? '' : currentSection.target.id);
+        }
       },
       { rootMargin: '-30% 0px -60% 0px', threshold: 0 },
     );
 
     sections.forEach((section) => observer.observe(section));
     return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 781px)');
+    const closeOnDesktop = (event) => {
+      if (event.matches) setIsMenuOpen(false);
+    };
+    desktop.addEventListener('change', closeOnDesktop);
+    return () => desktop.removeEventListener('change', closeOnDesktop);
   }, []);
 
   useEffect(() => {

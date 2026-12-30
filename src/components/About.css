@@ -152,3 +152,9 @@
     min-height: 0;
   }
 }
+
+.about-research-link {
+  color: var(--accent-primary);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}

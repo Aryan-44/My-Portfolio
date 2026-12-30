@@ -18,6 +18,7 @@ function Projects() {
         <div className="projects-grid">
           {projects.map((project, index) => (
             <motion.article
+              id={`project-${project.id}`}
               aria-labelledby={`project-title-${project.id}`}
               className="project-card"
               initial={shouldReduceMotion ? false : { opacity: 0, y: 24 }}
