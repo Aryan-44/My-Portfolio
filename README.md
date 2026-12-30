@@ -15,7 +15,7 @@ Personal portfolio of Kummiti Naga Aryan Kumar Reddy, focused on AI/ML, generati
 
 React 19, Vite, Tailwind CSS, Framer Motion, Three.js and React Three Fiber. Project and skill content are maintained in `src/data/`; page sections, navigation, and artwork live in `src/components/`.
 
-The interactive neural-network hero is lazily loaded on compatible desktop browsers. A lightweight SVG illustration is used on small screens, with reduced-motion preferences, or when WebGL 2 is unavailable or fails. The selected projects and contact details do not depend on the 3D scene.
+The portfolio preserves the branded entry screen and reveals the original section sequence when the visitor chooses to enter. The interactive neural-network hero is lazily loaded on compatible desktop browsers. A lightweight SVG illustration is used on small screens, with reduced-motion preferences, or when WebGL 2 is unavailable or fails. The selected projects and contact details do not depend on the 3D scene.
 
 ## Local development
 

@@ -5,10 +5,10 @@ import ScrollProgress from './common/ScrollProgress';
 import './Navbar.css';
 
 const navigationLinks = [
-  { id: 'projects', label: 'Projects' },
   { id: 'about', label: 'About' },
-  { id: 'experience', label: 'Experience' },
   { id: 'skills', label: 'Expertise' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'experience', label: 'Experience' },
   { id: 'contact', label: 'Contact' },
 ];
 

@@ -138,6 +138,7 @@ function HeroArtwork() {
       ) : (
         <WebGLArtwork paused={!isInView} />
       )}
+      <div className="hero-artwork__caption">NEURAL SYSTEMS / 01</div>
     </div>
   );
 }
@@ -165,17 +166,17 @@ function Hero() {
               id="hero-title"
               {...reveal(0.08)}
             >
-              Building practical software with AI.
-              <span>From data to useful products.</span>
+              Building intelligent systems.
+              <span>Turning ideas into AI-powered products.</span>
             </motion.h1>
             <motion.p className="hero-role" {...reveal(0.16)}>
               AI/ML Engineer <span aria-hidden="true">·</span> Generative AI
               Developer
             </motion.p>
             <motion.p className="hero-description" {...reveal(0.24)}>
-              I work with Python, machine learning, and language models to build
-              document assistants, predictive analytics, and automated
-              workflows that people can actually use.
+              I build practical applications with machine learning, large
+              language models, and retrieval workflows—connecting AI
+              capabilities to thoughtful software experiences.
             </motion.p>
 
             <motion.div className="hero-actions" {...reveal(0.32)}>
@@ -207,7 +208,7 @@ function Hero() {
           </motion.div>
         </div>
       </div>
-      <a className="hero-scroll-cue" href="#projects">
+      <a className="hero-scroll-cue" href="#about">
         <span>Scroll to explore</span>
         <span className="hero-scroll-cue__line" aria-hidden="true" />
       </a>
